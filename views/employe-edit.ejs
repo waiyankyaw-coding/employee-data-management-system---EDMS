@@ -1,0 +1,354 @@
+
+    <!-- Edit Employee Content -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Back Button -->
+        <div class="mb-6">
+            <a href="/employees" class="text-blue-600 hover:text-blue-700 text-sm font-medium inline-flex items-center">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Employee Details
+            </a>
+        </div>
+
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Edit Employee</h1>
+            <p class="text-gray-600 mt-1">Update employee information</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-lg shadow">
+            <form action="/employees/details/<%= employeeDetails.id  %>" method="POST" class="p-6 space-y-8">
+                
+                <!-- Personal Information Section -->
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b">Personal Information</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">
+                                Full Name <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="fullName" 
+                                name="name" 
+                                value= "<%= employeeDetails.name  %>"
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+                      
+        
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                                Email Address <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                value=<%= employeeDetails.email  %>
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                                Phone Number <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                value=<%= employeeDetails.phone  %>
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div>
+                            <label for="dob" class="block text-sm font-medium text-gray-700 mb-2">
+                                Date of Birth
+                            </label>
+                            <input 
+                                type="date" 
+                                id="dob" 
+                                name="dob" 
+                                value=<%= employeeDetails.dob  %>
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+
+                        <!-- Gender -->
+                        <div>
+                            <label for="gender" class="block text-sm font-medium text-gray-700 mb-2">
+                                Gender
+                            </label>
+                            <select 
+                                id="gender" 
+                                name="gender"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                                <option value="">Select Gender</option>
+                                
+    <option value="male" <%= employeeDetails.gender === 'male' ? 'selected' : '' %>>
+        Male
+    </option>
+
+    <option value="female" <%= employeeDetails.gender === 'female' ? 'selected' : '' %>>
+        Female
+    </option>
+
+    <option value="other" <%= employeeDetails.gender === 'other' ? 'selected' : '' %>>
+        Other
+    </option>
+
+    <option value="prefer-not-to-say" 
+        <%= employeeDetails.gender === 'prefer-not-to-say' ? 'selected' : '' %>>
+        Prefer not to say
+    </option>
+                            </select>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="md:col-span-2">
+                            <label for="address" class="block text-sm font-medium text-gray-700 mb-2">
+                                Address
+                            </label>
+                            <textarea 
+                                id="address" 
+                                name="address" 
+                                rows="2"
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            ><%= employeeDetails.address  %></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employment Information Section -->
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b">Employment Information</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Employee ID -->
+                        <div>
+                            <label for="employeeId" class="block text-sm font-medium text-gray-700 mb-2">
+                                Employee ID <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="employeeId" 
+                                name="employee_Id" 
+                                value=<%= employeeDetails.employee_id  %>
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-gray-100 cursor-not-allowed"
+                                readonly
+                            >
+                            <p class="text-xs text-gray-500 mt-1">Employee ID cannot be changed</p>
+                        </div>
+
+                        <!-- Department -->
+                        <div>
+                            <label for="department" class="block text-sm font-medium text-gray-700 mb-2">
+                                Department <span class="text-red-500">*</span>
+                            </label>
+                            <select 
+                                id="department" 
+                                name="department"
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                                <option value="">Select Department</option>
+                                <option value='engineering' <%= employeeDetails.department === 'engineering' ? 'selected' : ''  %> >Engineering</option>
+                                <option value="hr"  <%= employeeDetails.department === 'hr' ? 'selected' : ''  %>>Human Resources</option>
+                                <option value="marketing"  <%= employeeDetails.department === 'marketing' ? 'selected' : ''  %>>Marketing</option>
+                                <option value="sales"  <%= employeeDetails.department === 'sales' ? 'selected' : ''  %>>Sales</option>
+                                <option value="finance"  <%= employeeDetails.department === 'finance' ? 'selected' : ''  %>>Finance</option>
+                                <option value="operations"  <%= employeeDetails.department === 'operations' ? 'selected' : ''  %>>Operations</option>
+                                <option value="it" <%= employeeDetails.department === 'it' ? 'selected' : ''  %>>IT Support</option>
+                            </select>
+                        </div>
+
+
+                        <!-- Position -->
+                        <div>
+                            <label for="position" class="block text-sm font-medium text-gray-700 mb-2">
+                                Position <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="position" 
+                                name="position" 
+                                value=<%= employeeDetails.position  %>
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+
+                        <!-- Joining Date -->
+                        <div>
+                            <label for="joiningDate" class="block text-sm font-medium text-gray-700 mb-2">
+                                Joining Date <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="date" 
+                                id="joiningDate" 
+                                name="joining_date" 
+                                value=<%= employeeDetails.joining_date  %>
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+
+                        <!-- Salary -->
+                        <div>
+                            <label for="salary" class="block text-sm font-medium text-gray-700 mb-2">
+                                Salary <span class="text-red-500">*</span>
+                            </label>
+                            <input 
+                                type="number" 
+                                id="salary" 
+                                name="salary" 
+                                value= <%= employeeDetails.salary  %>
+                                required
+                          
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+
+                        <!-- Employment Type -->
+                        <div>
+                            <label for="employmentType" class="block text-sm font-medium text-gray-700 mb-2">
+                                Employment Type <span class="text-red-500">*</span>
+                            </label>
+                            <select 
+                                id="employmentType" 
+                                name="employment_type"
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                                <option value="">Select Type</option>
+                                <option value="full-time" <%= employeeDetails.employment_type === 'full-time' ? 'selected' : ''  %>>Full-time</option>
+                                <option value="part-time" <%= employeeDetails.employment_type === 'part-time' ? 'selected' : ''  %>>Part-time</option>
+                                <option value="contract" <%= employeeDetails.employment_type === 'contract' ? 'selected' : ''  %>>Contract</option>
+                                <option value="intern" <%= employeeDetails.employment_type === 'intern' ? 'selected' : ''  %>>Intern</option>
+                            </select>
+                        </div>
+
+                        <!-- Status -->
+                        <div>
+                            <label for="status" class="block text-sm font-medium text-gray-700 mb-2">
+                                Status <span class="text-red-500">*</span>
+                            </label>
+                            <select 
+                                id="status" 
+                                name="status"
+                                required
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                                <option value="active" <%= employeeDetails.status === 'active' ? 'selected' : ''  %>>Active</option>
+                                <option value="on-leave" <%= employeeDetails.status === 'on-leave' ? 'selected' : ''  %>>On Leave</option>
+                                <option value="inactive" <%= employeeDetails.status === 'inactive' ? 'selected' : ''  %>>Inactive</option>
+                            </select>
+                        </div>
+
+                        <!-- Manager/Supervisor -->
+                        <div>
+                            <label for="manager" class="block text-sm font-medium text-gray-700 mb-2">
+                                Manager/Supervisor
+                            </label>
+                            <input 
+                                type="text" 
+                                id="manager" 
+                                name="manager_supervisor" 
+                                value=<%= employeeDetails.manager_supervisor  %>
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </div>
+
+  
+                    </div>
+                </div>
+
+ 
+
+                <!-- Skills & Notes Section -->
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b">Additional Information</h2>
+                    
+                    <div class="grid grid-cols-1 gap-6">
+                        <!-- Skills -->
+                        <div>
+                            <label for="skills" class="block text-sm font-medium text-gray-700 mb-2">
+                        Skills
+                            </label>
+               <input 
+    type="text" 
+    id="skills" 
+    name="skills" 
+    value="<%= employeeDetails?.skills || '' %>"
+    placeholder="No skills added yet"
+    class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+/>
+
+  
+                        </div>
+
+                        <!-- Notes -->
+                        <div>
+                            <label for="notes" class="block text-sm font-medium text-gray-700 mb-2">
+                                Notes
+                            </label>
+                            <textarea 
+                                id="notes" 
+                                name="notes" 
+                                rows="3"
+                                placeholder="Any additional information..."
+                                class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            ><%= employeeDetails.note ? employeeDetails.note : ''  %></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex items-center justify-between pt-6 border-t">
+                    <div class="text-sm text-gray-500">
+                        <span class="text-red-500">*</span> Required fields
+                    </div>
+                    <div class="flex space-x-4">
+                        <a 
+                            href="/employees" 
+                            class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition"
+                        >
+                            Cancel
+                        </a>
+                        <button 
+                            type="submit" 
+                            class="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition"
+                        >
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="mt-8 bg-white rounded-lg shadow border-2 border-red-200">
+            <div class="p-6">
+                <h2 class="text-xl font-semibold text-red-600 mb-2">Danger Zone</h2>
+                <p class="text-gray-600 mb-4">Permanently delete this employee and all associated data. This action cannot be undone.</p>
+               <a href="/employees/delete/<%= employeeDetails.id  %>"><button class="px-6 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition">
+                    Delete Employee
+                </button></a>
+            </div>
+        </div>
+    </div>
+

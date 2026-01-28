@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/output.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDMS</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="bg-gray-800 shadow-lg sticky top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Brand -->
+                <div class="shrink-0">
+                    <a href="/" class="text-white text-2xl font-bold">EDMSYSTEM</a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-13">
+                    <a href="/dashboard"class="text-white hover:bg-blue-900 px-3 py-2 rounded-md text-sm font-medium transition">Dashboard</a>
+                    <a href="/employees" class="text-white hover:bg-blue-900 px-3 py-2 rounded-md text-sm font-medium transition">Employees</a>
+        
+                </div>
+
+                <!-- Desktop Right Side -->
+                <div class="hidden md:flex items-center gap-[30px]">
+                  <a href="/create/employee">  <button class="bg-white text-blue-600 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-100 transition">
+                        + Add Employee
+                    </button></a>
+                
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gray-200 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-700">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="/" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-900 transition">Dashboard</a>
+                <a href="/employees" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-900 transition">Employees</a>
+                <a href="/departments" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-900 transition">Departments</a>
+                <a href="/reports" class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-900 transition">Reports</a>
+                <button class="w-full text-left bg-white text-blue-600 px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 transition">
+                    + Add Employee
+                </button>
+            </div>
+        </div>
+    </nav>
+      <%-body %>
+        <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
